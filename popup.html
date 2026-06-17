@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permuto Leaderboard Badges</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Leaderboard Badges</h1>
+      <p class="subtitle">Names for known XCH addresses on perps.permuto.capital</p>
+    </header>
+
+    <section class="add-section">
+      <h2>Add address</h2>
+      <form id="add-form" class="add-form">
+        <label class="field">
+          <span>Truncated address</span>
+          <input
+            id="address-input"
+            type="text"
+            placeholder="xch1d2...wd4p"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <span class="field-hint">Copy exactly from the leaderboard: first 6 chars, ..., last 4 chars.</span>
+        </label>
+        <label class="field">
+          <span>Display name</span>
+          <input
+            id="name-input"
+            type="text"
+            placeholder="Cass"
+            autocomplete="off"
+            required
+          />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add badge</button>
+        </div>
+      </form>
+      <p id="form-message" class="form-message" hidden></p>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>Saved badges</h2>
+        <div class="list-actions">
+          <button id="refresh-btn" type="button" class="btn btn-ghost">Refresh tabs</button>
+          <button id="reset-btn" type="button" class="btn btn-ghost">Reset defaults</button>
+        </div>
+      </div>
+      <ul id="address-list" class="address-list"></ul>
+      <p id="status-line" class="status-line">Loading...</p>
+      <p id="empty-state" class="empty-state">Loading saved badges...</p>
+    </section>
+
+    <footer class="footer">
+      Badges only appear when the address is visible on the current leaderboard page (20 rows per page). Use Next/Previous to find lower ranks.
+    </footer>
+
+    <script src="defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

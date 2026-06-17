@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Permuto Leaderboard Badges",
+  "version": "1.2.0",
+  "description": "Display friendly name badges for known addresses on the Permuto Perps leaderboard.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://perps.permuto.capital/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Permuto Leaderboard Badges",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://perps.permuto.capital/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
